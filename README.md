@@ -1,18 +1,16 @@
-# The R&N Show
+# The R&N Show — Together edition
+Installable two-player game show hosted on GitHub Pages.
 
-An installable, mobile-first, two-player game show. Public source contains the game engine only; no private question bank or original messages are committed.
+## Play
+Open the website, import your privately supplied version-1 JSON pack in Backstage, then use Games for local play or Online for two-device play. The optional illustrated pack contains the same game data with an optional art field. Both versions interoperate online when their names and question content match. Scores and artwork for local games remain on-device.
 
-## Setup
-Enable GitHub Pages from Settings → Pages → Deploy from a branch → main → /(root). Open the published HTTPS URL in Chrome or Safari and import your private JSON question pack. Install from the browser menu or Share → Add to Home Screen. For offline use, open the hosted app online once so the service worker can cache it. Browser and operating-system storage policies can remove local data; keep a private backup of your JSON pack.
+## Live multiplayer
+Email/password sign-in connects to the configured Firebase Realtime Database. Only accounts allowed by the project's database rules can enter the live room. Each player claims their own seat once; send or accept an invitation to play the same round simultaneously. Memory Lane, Mind Reader, Telepathy, Midnight Escape and Main Event are supported. Shared round state, choices and scores are persisted at show/online-v1. A SHA-256 fingerprint confirms matching question banks; raw questions and artwork are not sent to Firebase. Online mode requires an internet connection, and invitations are visible inside the app rather than delivered as push notifications.
 
-## Privacy
-No server, tracking, API keys, sign-in or third-party network services. The pack is read on-device and stored in localStorage, not sent to GitHub. Data is not encrypted in device storage; anyone with access to that browser profile may access it. Only import content both players consent to using. Never commit a private pack to this repository. Imported answers, scores and history are local per browser/device. There is no live multiplayer across separate devices.
+The two accounts are trusted participants: rules restrict access to those accounts, but client scoring and answer concealment are not a server-enforced anti-cheat system. Both authorised participants can inspect or modify shared data with developer tools. Keep the database rules restricted; do not grant public access. Do not publish credentials, raw chats, private artwork or question packs. The Firebase web configuration is public client configuration, not an administrator key.
 
-## Modes
-Main Event, Memory Lane, Mind Reader, Telepathy, Midnight Escape and Solo Spotlight. Hall of Fame tracks local achievements and scores. Backstage allows replacing/removing a pack and exporting/resetting scores.
+## Install
+Use Chrome's Install app/Add to home screen or Safari's Add to Home Screen. Existing installations should update on an online reload. Do not clear site data unless you have backed up the private pack and any local scores.
 
-## Pack format
-JSON object with version: 1, names: array of two names, trivia: arrays of [question, options, correctIndex, explanation], prompts: arrays of [question, choice1, choice2, choice3, choice4], puzzles: objects with q, a, b, answer, hint. At least 8 trivia, 8 prompts and 3 puzzles.
-
-## Run locally
-Serve these files from localhost or a secure HTTPS host. The service worker requires a secure origin. No build step.
+## Testing
+Live state transitions are client-side and use Firebase transactions. Actual two-device testing requires both authorised users to sign in. No server or paid cloud function is required for this trusted two-person edition.
