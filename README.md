@@ -9,6 +9,9 @@ Email/password sign-in connects to the configured Firebase Realtime Database. On
 
 The two accounts are trusted participants: rules restrict access to those accounts, but client scoring and answer concealment are not a server-enforced anti-cheat system. Both authorised participants can inspect or modify shared data with developer tools. Keep the database rules restricted; do not grant public access. Do not publish credentials, raw chats, private artwork or question packs. The Firebase web configuration is public client configuration, not an administrator key.
 
+## Gentle competitive timing (v3.1)
+Memory Lane and Main Event trivia have 25 seconds per answer, awarding 100 for a correct answer plus a linearly declining speed bonus of up to 50. Wrong or missed answers score zero. Mind Reader and Telepathy allow 45 seconds per answer (100 for a successful prediction or match, no speed bonus). Online rounds use a shared approximate Firebase clock and a short ready countdown; when both answers arrive or the deadline plus a one-second sync grace expires, the result is revealed. The grace is not extra answering time. Both players acknowledge the reveal before the next question starts. Shared-phone timers begin only after each player presses ready. Solo Spotlight retains its score out of five, with a 25-second timer. Midnight Escape retains its five-minute shared clock. Older recorded scores are preserved and normalised for lifetime point totals; new matches use the new scale. Both phones should reload to v3.1 before starting a new live match. Timing and scoring are client-side, so network latency and clock-offset estimation can affect close races.
+
 ## Install
 Use Chrome's Install app/Add to home screen or Safari's Add to Home Screen. Existing installations should update on an online reload. Do not clear site data unless you have backed up the private pack and any local scores.
 
